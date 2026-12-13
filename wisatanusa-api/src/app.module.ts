@@ -8,6 +8,8 @@ import { KontakModule } from './kontak/kontak.module';
 import { DestinasiModule } from './destinasi/destinasi.module';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
+import { UlasanModule } from './ulasan/ulasan.module';
+import { RekomendasiModule } from './rekomendasi/rekomendasi.module';
 
 @Module({
   imports: [
@@ -18,6 +20,8 @@ import { UsersModule } from './users/users.module';
     DestinasiModule,
     AuthModule,
     UsersModule,
+    UlasanModule,
+    RekomendasiModule,
   ],
   controllers: [AppController],
   providers: [AppService],
