@@ -7,6 +7,7 @@ import { AiModule } from './ai/ai.module';
 import { KontakModule } from './kontak/kontak.module';
 import { DestinasiModule } from './destinasi/destinasi.module';
 import { UlasanModule } from './ulasan/ulasan.module';
+import { RekomendasiModule } from './rekomendasi/rekomendasi.module';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { UlasanModule } from './ulasan/ulasan.module';
     KontakModule,
     DestinasiModule,
     UlasanModule,
+    RekomendasiModule,
   ],
   controllers: [AppController],
   providers: [AppService],
