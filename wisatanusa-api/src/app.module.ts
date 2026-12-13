@@ -6,6 +6,8 @@ import { PrismaModule } from './prisma/prisma.module';
 import { AiModule } from './ai/ai.module';
 import { KontakModule } from './kontak/kontak.module';
 import { DestinasiModule } from './destinasi/destinasi.module';
+import { AuthModule } from './auth/auth.module';
+import { UsersModule } from './users/users.module';
 
 @Module({
   imports: [
@@ -14,6 +16,8 @@ import { DestinasiModule } from './destinasi/destinasi.module';
     AiModule,
     KontakModule,
     DestinasiModule,
+    AuthModule,
+    UsersModule,
   ],
   controllers: [AppController],
   providers: [AppService],
