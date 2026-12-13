@@ -5,6 +5,7 @@ import { AppService } from './app.service';
 import { PrismaModule } from './prisma/prisma.module';
 import { AiModule } from './ai/ai.module';
 import { KontakModule } from './kontak/kontak.module';
+import { DestinasiModule } from './destinasi/destinasi.module';
 
 @Module({
   imports: [
@@ -12,6 +13,7 @@ import { KontakModule } from './kontak/kontak.module';
     PrismaModule,
     AiModule,
     KontakModule,
+    DestinasiModule,
   ],
   controllers: [AppController],
   providers: [AppService],
