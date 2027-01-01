@@ -15,6 +15,7 @@ export default function Tentang() {
             <li className="list-group-item fw-semibold">Putu Gede Danu Mertha Teja</li>
             <li className="list-group-item fw-semibold">Razka Rabbany Nurdiyana</li>
             <li className="list-group-item fw-semibold">Rodzy Mahri Salim</li>
+            <li className="list-group-item fw-semibold">Annisa Azzahra Putri</li>
           </ul>
         </section>
       </div>
