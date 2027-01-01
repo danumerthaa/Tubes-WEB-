@@ -4,7 +4,23 @@ export default function Kontak() {
   const [terkirim, setTerkirim] = useState(false);
   const [validated, setValidated] = useState(false);
 
+<<<<<<< HEAD
+  const muatPesan = async () => {
+    try {
+      const res = await fetch(`${API}/api/kontak`);
+      const json = await res.json();
+      if (res.ok) setDaftar(json.data ?? []);
+    } catch {
+      
+    }
+  };
+
+  useEffect(() => { muatPesan(); }, []);
+
+  const handleSubmit = async (e) => {
+=======
   const handleSubmit = (e) => {
+>>>>>>> origin/main
     e.preventDefault();
     const form = e.currentTarget;
 
