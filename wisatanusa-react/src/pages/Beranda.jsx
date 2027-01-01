@@ -2,45 +2,21 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import KartuDestinasi from '../components/KartuDestinasi';
 
-const API = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '');
-
 export default function Beranda() {
   const [destinasi, setDestinasi] = useState([]);
   const [status, setStatus] = useState('Memuat data...');
 
   useEffect(() => {
-    let batal = false;
-
-    const muatUnggulan = async () => {
-      try {
-        const res = await fetch(`${API}/api/destinasi?unggulan=true&limit=3`);
-        if (!res.ok) throw new Error('Gagal memuat destinasi');
-        const json = await res.json();
-        let daftar = json.data ?? [];
-
-        if (daftar.length === 0) {
-          const fallbackRes = await fetch(`${API}/api/destinasi?limit=3`);
-          if (fallbackRes.ok) {
-            const fallbackJson = await fallbackRes.json();
-            daftar = fallbackJson.data ?? [];
-          }
-        }
-
-        if (!batal) {
-          setDestinasi(daftar);
-          setStatus('');
-        }
-      } catch {
-        if (!batal) {
-          setStatus('Data destinasi gagal dimuat. Pastikan server backend aktif.');
-        }
-      }
-    };
-
-    muatUnggulan();
-    return () => {
-      batal = true;
-    };
+    fetch('/data/destinasi.json')
+      .then(res => {
+        if (!res.ok) throw new Error("Gagal");
+        return res.json();
+      })
+      .then(data => {
+        setDestinasi(data.slice(0, 3));
+        setStatus('');
+      })
+      .catch(() => setStatus('Data gagal dimuat. Pastikan file ada di public/data/destinasi.json'));
   }, []);
 
   return (
@@ -58,15 +34,9 @@ export default function Beranda() {
 
       <section aria-labelledby="unggulan" className="mt-5">
         <h2 id="unggulan" className="mb-4">Destinasi unggulan</h2>
-        {status ? (
-          <p className={status.includes('gagal') ? 'text-danger fw-semibold' : 'text-secondary'} role="status">
-            {status}
-          </p>
-        ) : (
+        {status ? <p className="text-danger fw-semibold">{status}</p> : (
           <ul className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 list-unstyled mb-0">
-            {destinasi.map((d) => (
-              <KartuDestinasi key={d.id} d={d} />
-            ))}
+            {destinasi.map(d => <KartuDestinasi key={d.id} d={d} />)}
           </ul>
         )}
       </section>
