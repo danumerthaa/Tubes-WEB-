@@ -16,7 +16,7 @@ export default function Kontak() {
       const json = await res.json();
       if (res.ok) setDaftar(json.data ?? []);
     } catch {
-      // Abaikan jika backend belum aktif saat buka halaman
+      
     }
   };
 

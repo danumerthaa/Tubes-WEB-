@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import UlasanDestinasiSection from '../components/UlasanDestinasiSection';
 
 const BASE = import.meta.env.BASE_URL;
 const API = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '');
@@ -24,6 +25,11 @@ export default function DetailDestinasi() {
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState('');
   const [aiHasil, setAiHasil] = useState(null);
+  const [ulasanStats, setUlasanStats] = useState(null);
+
+  const handleUlasanStatsChange = useCallback((stats) => {
+    setUlasanStats(stats);
+  }, []);
 
   useEffect(() => {
     if (!id) return;
@@ -114,6 +120,7 @@ export default function DetailDestinasi() {
     );
   } else {
     const d = hasil.destinasi;
+    const statsAktif = ulasanStats?.destinasiId === d.id ? ulasanStats : null;
     const fasilitasList = Array.isArray(d.fasilitas)
       ? d.fasilitas
       : d.fasilitas
@@ -131,10 +138,17 @@ export default function DetailDestinasi() {
             />
           </div>
           <div className="col-lg-6">
-            <div className="d-flex align-items-center gap-2 mb-1">
+            <div className="d-flex flex-wrap align-items-center gap-2 mb-1">
               <h1 className="text-primary mb-0">{d.nama}</h1>
               {d.unggulan && (
                 <span className="badge text-bg-warning text-dark">Unggulan</span>
+              )}
+              {statsAktif && (
+                <span className="badge text-bg-light border text-dark">
+                  {statsAktif.totalUlasan > 0
+                    ? `★ ${statsAktif.rataRataRating.toFixed(1)} (${statsAktif.totalUlasan} ulasan)`
+                    : 'Belum ada ulasan'}
+                </span>
               )}
             </div>
             <p className="text-secondary text-capitalize">
@@ -268,6 +282,13 @@ export default function DetailDestinasi() {
             </div>
           )}
         </section>
+
+        <UlasanDestinasiSection
+          key={d.id}
+          destinasiId={d.id}
+          namaDestinasi={d.nama}
+          onStatsChange={handleUlasanStatsChange}
+        />
       </>
     );
   }

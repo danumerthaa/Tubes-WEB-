@@ -7,6 +7,10 @@ import { AiModule } from './ai/ai.module';
 import { KontakModule } from './kontak/kontak.module';
 import { DestinasiModule } from './destinasi/destinasi.module';
 import { ItineraryModule } from './itinerary/itinerary.module';
+import { AuthModule } from './auth/auth.module';
+import { UsersModule } from './users/users.module';
+import { UlasanModule } from './ulasan/ulasan.module';
+import { RekomendasiModule } from './rekomendasi/rekomendasi.module';
 
 @Module({
   imports: [
@@ -16,6 +20,10 @@ import { ItineraryModule } from './itinerary/itinerary.module';
     KontakModule,
     DestinasiModule,
     ItineraryModule,
+    AuthModule,
+    UsersModule,
+    UlasanModule,
+    RekomendasiModule,
   ],
   controllers: [AppController],
   providers: [AppService],
